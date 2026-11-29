@@ -6,3 +6,13 @@ Skeleton programming (paradigma)
 TODO marker = penanda tugas
    • bisa menempel pada stub/skeleton
    • bisa juga berdiri sendiri
+   
+---
+
+Nekat ≠ Ambil resiko = Mirip
+
+Nekat = mengetahui ada bahaya tapi tidak mempersiapkan diri
+Ambil resiko = mengetahui ada bahaya tapi tetap mempersiapkan diri
+Mengetahui ada bahaya tetapi tidak memiliki kapabilitas mempersiapkan diri = Terpaksa
+
+keduanya hampir tumpang tindih tapi juga berbeda, contohnya seorang petani harus membersihkan gulma dilahan, tidak menutup kemungkinan dilahan terdapat ular berbisa, kalajengking, ataupun makhluk berbahaya lainnya, tidak ada pilihan lain gulma tetap harus dibersihkan, satu orang mengetahui keberadaan makhluk tersebut akan mempersiapkan diri dengan apd, sedangkan orang lain juga mengetahuinya tapi abai dan hanya mengandalkan keberuntungan/nasib semata, ada orang lain juga mengetahuinya namun tidak memiliki kapabilitas untuk mempersenjatai diri dan hanya terpaksa membersihkannya. “Saya tahu bahayanya. Saya mampu bersiap. Sudahkah saya benar-benar bersiap?”
