@@ -47,3 +47,6 @@ premis/asumsi
 barier entry
 faktor
 variabel 
+abduktif 
+deduktif
+induktif 
