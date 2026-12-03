@@ -45,3 +45,5 @@ diuntungkan
 dirugikan 
 premis/asumsi
 barier entry
+faktor
+variabel 
