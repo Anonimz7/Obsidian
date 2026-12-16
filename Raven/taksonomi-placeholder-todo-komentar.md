@@ -28,6 +28,7 @@ flowchart TD
 
     G --> H["Mengikat manusia & AI:<br/>jangan ubah / hapus / tambah<br/>tanpa memahami konteks"]
     G --> I["Wajib pada: rumus krusial,<br/>konstanta penting, keputusan<br/>yang pernah jadi insiden"]
+    G --> J["Aturan pembaruan:<br/>PENTING tidak diubah AI,<br/>laporkan dan tunggu persetujuan<br/>(lihat bagian Aturan Memperbarui Komentar)"]
 
     A --> F["Anti-pattern"]
     F --> F1["Redundant comment"]
@@ -40,7 +41,7 @@ flowchart TD
 
     class C,C1,C2,C3 placeholder
     class G,G1,G2,G3 context
-    class H,I aturan
+    class H,I,J aturan
     class F,F1,F2 anti
 ```
 
@@ -50,6 +51,21 @@ flowchart TD
 > - 🟡 **Kuning** — Aturan (mengikat manusia & AI)
 > - 🔴 **Merah** — Anti-pattern
 > - ⚪ **Tanpa warna** — struktur umum
+
+## Aturan Memperbarui Komentar
+
+Berlaku untuk manusia dan AI agent.
+
+1. **Ubah kode di bawah anchor, perbarui komentarnya dalam perubahan yang sama.** Komentar tidak boleh dibiarkan basi.
+2. **Komentar `PENTING` tidak diubah atau dihapus oleh AI.** Kalau dianggap salah atau usang, laporkan dan usulkan perubahannya, lalu tunggu persetujuan manusia.
+3. **Kalau kode dan anchor bertentangan, jangan menyamakan keduanya diam-diam.** Laporkan pertentangannya.
+4. **Hapus `TODO` dan `PLACEHOLDER` hanya saat benar-benar selesai**, dalam perubahan yang menyelesaikannya.
+5. **Komentar biasa (E1, E2) boleh diperbarui bebas**, selama tetap menjelaskan hal yang tidak terlihat dari kode.
+
+> **Catatan:** "memahami konteks" (node H) adalah syarat minimum untuk menyentuh
+> Context Anchor. Bila komentarnya menyebut persetujuan pihak tertentu
+> (misalnya tim pajak), **persetujuan itu tetap wajib** dan tidak digantikan
+> oleh pemahaman.
 
 ## Contoh Penggunaan
 
@@ -131,7 +147,7 @@ def lapor_pajak(penghasilan: float) -> None:
     # TODO(dev): hubungkan ke API DJP setelah kredensial tersedia
     # (D1: TODO marker menempel pada placeholder di bawah)
     #
-    # Placeholder: laporan pajak belum diimplementasikan.
+    # Belum diimplementasikan: laporan pajak belum dikirim ke mana pun.
     # Nanti fungsi ini harus mengirim data ke DJP via API.
     # (C2: comment placeholder — sinyal belum jadi hanya di komentar)
     pass

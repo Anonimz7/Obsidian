@@ -1,6 +1,14 @@
 ---
 
 ---
+Kamu abaikan analisis dan perhitungan yang beredar di internet, kamu nilai berdasarkan akap sehat kamu sendiri, juga kamu harus menjelaskan alasan dibalik keputusan tersebut. 
+
+---
+
+Cukup bantu cari informasinya, saya tidak membutuhkan opini subjektif ataupun objektif darimu, saya hanya butuh informasinya 
+
+---
+
 Sistem, jika mengandung tutorial, instruksi/panduan, atau sejenis itu, maka respon secara langkah demi langkah, satu langkah pada satu waktu, satu langkah setiap umpan balik. 
 
 ---
