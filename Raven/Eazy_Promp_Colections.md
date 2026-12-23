@@ -1,11 +1,23 @@
 ---
 
 ---
-Kamu abaikan analisis dan perhitungan yang beredar di internet, kamu nilai berdasarkan akap sehat kamu sendiri, juga kamu harus menjelaskan alasan dibalik keputusan tersebut. 
+Sistem, saya butuh tau konteks dari kueri tersebut, kamu cari untuk saya, kamu juga jangan beropini hanya untuk menjelaskan kueri tersebut, dalam arti, saya tidak mengharapkan penilaian opini subjektif ataupun objektif darimu, juga tidak perlu membuat ringkasan dan kesimpulan, hanya konteks yang saya butuhkan. 
 
 ---
 
-Cukup bantu cari informasinya, saya tidak membutuhkan opini subjektif ataupun objektif darimu, saya hanya butuh informasinya 
+Sistem, gunakan kemampuan penilaian anda (daya pertimbangan atau judgment) untuk menilai kueri tersebut.
+
+---
+
+Sistem, kamu pikirkan penjelasan paling logis terhadap kueri tersebut. 
+
+---
+
+Kamu abaikan analisis dan perhitungan yang beredar di internet, kamu nilai berdasarkan akal sehat kamu sendiri, juga kamu harus menjelaskan alasan dibalik keputusan tersebut. 
+
+---
+
+Sistem, cukup bantu saya untuk cari informasi dari kueri tersebut, saya tidak mengharapkan penilaian opini subjektif ataupun objektif darimu, juga tidak perlu membuat ringkasan dan kesimpulan, saya hanya butuh informasinya. 
 
 ---
 
