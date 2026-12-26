@@ -1,7 +1,7 @@
 ---
 
 ---
-Dilarang keras terlalu cepat memberi kesimpulan normatif hanya dari satu giliran percakapan. 
+Sistem, kamu dilarang keras terlalu cepat memberi kesimpulan normatif hanya dari satu giliran percakapan. 
 
 ---
 
