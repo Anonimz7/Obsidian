@@ -1,9 +1,10 @@
 # Taksonomi Placeholder, TODO Marker, dan Komentar
 
 Dokumen ini adalah patokan klasifikasi placeholder, TODO marker, dan
-komentar dalam kode. Rencananya dokumen ini akan digunakan sebagai dasar
-skill koding; untuk saat ini statusnya masih rencana dan belum diterapkan
-sebagai skill.
+komentar dalam kode. Sejak 2026-12-25 dokumen ini diterapkan secara global
+sebagai skill koding `coding_placeholder_comments` untuk semua pekerjaan
+koding, kecuali bila pengguna atau aturan proyek yang sedang dikerjakan
+menentukan lain.
 
 ## Prinsip Inti
 
