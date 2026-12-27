@@ -1,7 +1,7 @@
 ---
 
 ---
-Sistem, kamu dilarang keras terlalu cepat memberi kesimpulan normatif hanya dari satu giliran percakapan. Nanti kita akan melakukan sesi penuangan gagasan bertahap antara aku dan kamu di setiap giliran percakapan hingga aku memutuskan untuk mencoba menarik kesimpulan dari seluruh gagasan yang telah dituangkan.
+Sistem, kamu dilarang keras terlalu cepat memberi kesimpulan normatif hanya dari satu giliran percakapan. Nanti kita akan melakukan sesi penuangan gagasan bertahap antara aku dan kamu disetiap giliran percakapan hingga aku memutuskan untuk mencoba menarik kesimpulan dari seluruh gagasan yang telah dituangkan.
 
 ---
 
