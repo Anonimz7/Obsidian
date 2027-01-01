@@ -1,0 +1,5 @@
+name: "coding_placeholder_comments"
+title: "Placeholder, TODO, and Code Comments"
+description: "Apply the user's placeholder, TODO marker, and comment taxonomy to every coding task, including writing, editing, refactoring, and reviewing code in any language or project."
+category: "Work and knowledge"
+include_in_prompt: true
