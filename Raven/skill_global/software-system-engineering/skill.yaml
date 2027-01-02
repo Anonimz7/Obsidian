@@ -1,0 +1,5 @@
+name: "software-system-engineering"
+title: "Software Systems Engineering"
+description: "Design or audit software architecture, evaluate a new system capability or plan a migration across data, runtime or service boundaries. Use for component ownership, interaction paths, workload, capacity, consistency, reliability or cost trade-offs. Skip folder and import cleanup, routine feature implementation, local bug diagnosis and test-only tasks."
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,9 +1,16 @@
 # Taxonomy of Placeholders, TODO Markers, and Comments
 
-This document defines the classification standard for placeholders, TODO markers,
-and comments in code. Version 2 has been applied globally since 2027-01-01
-as the `coding_placeholder_comments` coding skill for all coding work, unless
-the user or the rules of the project being worked on specify otherwise.
+**Version 2.1 (English).** This revision corrects the retry delay contract.
+The classification rules and protected calculation are unchanged. Apply
+`coding_placeholder_comments` globally to all coding work unless the user
+or the rules of the project being worked on specify otherwise.
+
+The English file at this path in `Raven/skill_global` on the approved
+integrated revision is canonical. Treat branch revisions as candidates.
+Sync complete packages from a pinned revision and contribute corrections
+here. Installed copies are replicas. Git history retains Indonesian v2.
+
+Version 2 was introduced for global use on 2027-01-01.
 Version 2 replaces the tax example with a technical webhook example and
 adds comment requirements by location, proposition preservation, tool
 directives, session-residue anti-patterns, and lifecycle rules for deprecation,
@@ -373,8 +380,11 @@ def hitung_jeda_retry(percobaan: int, faktor_acak: float) -> float:
     Calculate the delay before the next send attempt.
 
     :param percobaan: number of the attempt that just failed, starting at 0
-    :param faktor_acak: jitter multiplier supplied by the caller, between 0.5 and 1.5
-    :return: delay in seconds, never exceeding JEDA_MAKS_DETIK
+    :param faktor_acak: caller-supplied jitter multiplier in [0.5, 1.5].
+        The caller is responsible for this range. The function does not validate it.
+    :return: delay in seconds after multiplying the base delay by faktor_acak.
+        JEDA_MAKS_DETIK caps the base at 60 seconds before jitter. With a
+        multiplier in the stated range, the result can reach at most 90 seconds.
     """
     # PENTING (insiden 2026-11):
     # The JEDA_MAKS_DETIK cap is applied before jitter, not after it.
@@ -517,13 +527,13 @@ jeda = min(JEDA_MAKS_DETIK, JEDA_DASAR_DETIK * (2**percobaan))
 # --- F2: incorrect marker ---
 
 # INCORRECT (F2: PLACEHOLDER used on logic that is already final):
-# PLACEHOLDER: maximum delay cap of 60 seconds
+# PLACEHOLDER: base delay cap of 60 seconds before jitter
 JEDA_MAKS_DETIK = 60.0
 # ↑ Reading "PLACEHOLDER" makes people think this limit is still temporary,
 #   when in fact it is final and raising it risks a retry storm.
 
 # CORRECT (G2: emphasis comment — final, critical, do not change arbitrarily):
-# PENTING: maximum delay cap of 60 seconds; do not raise it without
+# PENTING: base delay cap of 60 seconds before jitter; do not raise it without
 # approval from the service owner.
 JEDA_MAKS_DETIK = 60.0
 

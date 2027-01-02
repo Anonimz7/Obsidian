@@ -24,6 +24,11 @@ Respect safety, user scope and project constraints first. Apply these design and
 
 ## Verify the result
 
-Use the protocol for **every iteration**. Inspect real browser screenshots before and after, test the user path and semantics, simulate every palette under protanopia, deuteranopia and tritanopia alongside normal vision, and measure WCAG AA contrast separately. Cover all supported themes, meaningful states, selections and chart series. Identify specific problems, fix within scope, retest and repeat until the evidence justifies acceptance.
+Choose coverage before editing and reassess it after each revision. Always capture and inspect real browser screenshots before and after, test relevant interactions, keyboard access, focus and semantics, fix specific problems and repeat until the evidence supports acceptance.
+
+- **Localized edit** — Check the affected views, states and target viewports. Run fresh color checks on affected uses if the palette, rendered foreground or background, semantic use, focus or status meaning, contrast threshold or theme changes. For unchanged uses only, cite matching prior evidence as reused per the protocol. If evidence is missing or uncertain, run both checks for those uses.
+- **Full review** — For a new surface, redesign, broad layout, theme or token change, or a change in workflow risk, exercise the end-to-end task and run fresh checks across all palettes, supported themes, meaningful states, selections and chart series. Escalate to this scope if the impact cannot be bounded.
+
+Fresh color checks require rendered screenshots in normal vision, protanopia, deuteranopia and tritanopia plus separate WCAG AA contrast measurements. Reusing color evidence never replaces current before/after browser inspection.
 
 Report the comparisons, corrections, retests and remaining limitations. If a browser, baseline, simulator, permission or other prerequisite is missing, say exactly which checks remain open. A design proposal, source inspection or passing build cannot stand in for those results.

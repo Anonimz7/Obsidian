@@ -1,0 +1,5 @@
+name: "project-structure-engineering"
+title: "Project Structure Engineering"
+description: "Design a project tree, place a new feature, audit module boundaries, untangle dependency cycles or plan an incremental file or package migration. Use when source layout or ownership is the problem. Skip routine edits inside a well-placed module, copyedits and unrelated bug fixes."
+category: "Work and knowledge"
+include_in_prompt: false

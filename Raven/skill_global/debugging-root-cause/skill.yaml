@@ -1,0 +1,5 @@
+name: "debugging-root-cause"
+title: "Root Cause Debugging"
+description: "Investigate an unexplained error, incorrect result, crash, performance change, flaky test or intermittent regression. Use to reproduce, isolate and verify a cause. Skip straightforward known edits, pure test planning, copy changes and operational security incident handling."
+category: "Work and knowledge"
+include_in_prompt: false

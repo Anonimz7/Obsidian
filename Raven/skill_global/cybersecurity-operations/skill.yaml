@@ -1,0 +1,5 @@
+name: "cybersecurity-operations"
+title: "Cybersecurity Operations"
+description: "Plan or review defensive security for servers, networks, cloud infrastructure, deployments and operations. Use for hardening, access reviews, TLS, firewall policy, patching, backups, monitoring and incident recovery. Skip application endpoint permissions, API schema compatibility, ordinary feature bugs and unrelated coding tasks."
+category: "Work and knowledge"
+include_in_prompt: false

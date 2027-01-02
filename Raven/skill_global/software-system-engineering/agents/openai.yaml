@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Systems Engineering"
+  short_description: "Compare architectures against workload and reliability needs"
+  default_prompt: "Use $software-system-engineering to choose a design for our new workflow and show how to verify its operating limits."

@@ -1,0 +1,5 @@
+name: "frontend-ui-ux"
+title: "Frontend UI and UX"
+description: "Design, implement, redesign or critique a frontend screen, component, navigation flow, responsive layout, visual system or accessible interaction. Use for UI/UX decisions and browser verification. Skip prose-only copyedits, backend-only changes and code fixes without interface design work."
+category: "Work and knowledge"
+include_in_prompt: false

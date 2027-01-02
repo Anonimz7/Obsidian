@@ -1,0 +1,5 @@
+name: "software-testing-verification"
+title: "Software Testing and Verification"
+description: "Design or execute risk-based tests, reproduce a regression as a test, compare baseline and candidate behavior, or verify a release, integration, API contract or user journey. Skip ordinary edits with no testing question and isolated diagnosis of an unknown cause. Routine checks can stay with the task."
+category: "Work and knowledge"
+include_in_prompt: false

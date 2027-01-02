@@ -1,0 +1,5 @@
+name: "application-security-contracts"
+title: "Application Security and API Contracts"
+description: "Review or change application security controls and API contracts. Use for authentication, authorization, sensitive data flows, input handling, abuse controls, API compatibility, consumer impact and migrations. Skip visual-only edits, routine tests of an unchanged contract and host, network or deployment incident response."
+category: "Work and knowledge"
+include_in_prompt: false
