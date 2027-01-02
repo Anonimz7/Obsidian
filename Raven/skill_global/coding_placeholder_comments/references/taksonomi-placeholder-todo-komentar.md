@@ -1,6 +1,8 @@
 # Taxonomy of Placeholders, TODO Markers, and Comments
 
-**Version 2.1 (English).** This revision corrects the retry delay contract.
+**Version 2.2 (English).** This revision renames the Context Anchor marker
+from `PENTING:` to `VITAL:` at the owner's decision on 2027-01-02, so the
+taxonomy is fully English; version 2.1 corrected the retry delay contract.
 The classification rules and protected calculation are unchanged. Apply
 `coding_placeholder_comments` globally to all coding work unless the user
 or the rules of the project being worked on specify otherwise.
@@ -23,7 +25,7 @@ The two main markers in this document point in opposite directions and must not 
 - **`PLACEHOLDER:`** — the code below it is **temporary** and is intended
   to be replaced. Reading it means: "this is not final; do not trust it
   as the actual behavior."
-- **`PENTING:`** — the code below it is **final and critical**. Reading it
+- **`VITAL:`** — the code below it is **final and critical**. Reading it
   means: "stop, understand its context, and do not change it without the
   approval specified in the comment."
 
@@ -60,7 +62,7 @@ flowchart TD
 
     A --> G["Context Anchor<br/>(context contract, not a placeholder)"]
     G --> G1["Intent / rationale comment<br/>(why the code is written that way)"]
-    G --> G2["Emphasis comment<br/>(critical formula / value)<br/>marker: PENTING"]
+    G --> G2["Emphasis comment<br/>(critical formula / value)<br/>marker: VITAL"]
     G --> G3["Logic overview<br/>(overall flow of a module/class/function)"]
 
     A --> F["Anti-pattern"]
@@ -69,7 +71,7 @@ flowchart TD
     F --> F3["Stale comment<br/>(no longer matches the code)"]
     F --> F4["Context Anchor deleted /<br/>not updated during refactoring"]
     F --> F5["Placeholder without TODO<br/>or allowed into production"]
-    F --> F6["PENTING inflation"]
+    F --> F6["VITAL inflation"]
     F --> F7["TODO without an owner /<br/>completion condition"]
     F --> F8["Duplicated rationale<br/>(multiple homes, one becomes stale)"]
     F --> F9["Session residue<br/>(change narration, hedging)"]
@@ -106,7 +108,7 @@ sections following this diagram.
 | E2 Inline explanatory comment | no special marker | explains **meaning** not apparent from the code | follows the code | may be edited for clarity; delete it when the meaning is clear from the code |
 | E3 Tool directive | the tool's syntax, e.g. `v8 ignore`, `eslint-disable`, `type: ignore`, `noqa` | suppresses a tool check within a specific scope and must include a rationale | follows the suppressed code | use the narrowest possible scope; correct an invalid rationale instead of silently removing it |
 | G1 Intent / rationale comment | no special marker | explains **the reason for a decision**: why this approach, why not another approach, its trade-offs | final | do not delete or change its meaning without understanding the rationale |
-| G2 Emphasis comment | `PENTING:` | a critical formula, constant, or decision; specifies the rationale and approval authority | final, critical | stop; do not change it without the stated approval |
+| G2 Emphasis comment | `VITAL:` | a critical formula, constant, or decision; specifies the rationale and approval authority | final, critical | stop; do not change it without the stated approval |
 | G3 Logic overview | no special marker, at the start of a module/class/function | summary of the overall flow, responsibilities, and lifecycle; usually numbered within functions | follows the flow it summarizes | update whenever the flow, responsibilities, or lifecycle change |
 
 ### Boundary tests between categories
@@ -186,21 +188,21 @@ of a comment, so they can be searched using grep:
 ```text
 TODO(owner): <concrete work> — <completion condition / trigger>
 PLACEHOLDER: <what is still temporary> — <correct replacement>
-PENTING: <what is final and critical> — <rationale; who approves changes>
-PENTING (insiden YYYY-MM): <decision made after an incident> — <consequence of changing it>
+VITAL: <what is final and critical> — <rationale; who approves changes>
+VITAL (insiden YYYY-MM): <decision made after an incident> — <consequence of changing it>
 ```
 
 Syntax rules:
 
 - `TODO` always has an owner in parentheses: `TODO(dev):`, not `TODO:`.
   The owner is the responsible role or person, not merely the author.
-- The variant `PENTING (insiden YYYY-MM):` is the only valid `PENTING`
+- The variant `VITAL (insiden YYYY-MM):` is the only valid `VITAL`
   variant, for decisions resulting from an incident.
 - Other forms are not valid as new markers: `Placeholder:`, `Stub:`,
   `Penting:`, or `TODO` without an owner. A stub (C1) does not require a
   comment marker because its signal is in the code; its accompanying
   comment uses `TODO(owner):` when needed.
-- Audit search patterns: `TODO\(`, `PLACEHOLDER:`, `PENTING`.
+- Audit search patterns: `TODO\(`, `PLACEHOLDER:`, `VITAL`.
 
 ### Marker scope
 
@@ -248,18 +250,18 @@ Syntax rules:
   intentionally the final behavior (a no-op), it is not a placeholder:
   document it as a contract in E1.
 
-### PENTING (G2) and Context Anchor (G1, G3)
+### VITAL (G2) and Context Anchor (G1, G3)
 
 - Required for critical formulas, important constants, and decisions
   that originated from incidents.
-- `PENTING` must specify the rationale, its source or authority
+- `VITAL` must specify the rationale, its source or authority
   (regulation, owning team, incident), consequences of changing it, and
   who has authority to approve changes.
 - A Context Anchor binds humans and AI: do not change, delete, or add
   to it without understanding its context. Changing code protected by
   a Context Anchor requires updating the anchor in the same change,
   or stating why the anchor still applies.
-- `PENTING` is only for genuinely critical matters. Using it for
+- `VITAL` is only for genuinely critical matters. Using it for
   ordinary things is marker inflation (F6): if everything is important,
   nothing is important, and the marker stops working.
 - A Context Anchor is removed only when its context genuinely no
@@ -314,12 +316,12 @@ Syntax rules:
 
 ## Conflict Rules
 
-- **`PENTING` takes precedence over TODO and PLACEHOLDER.** A TODO that
-  asks for a change to code marked `PENTING` does not grant permission
+- **`VITAL` takes precedence over TODO and PLACEHOLDER.** A TODO that
+  asks for a change to code marked `VITAL` does not grant permission
   to change it; stop and ask for approval from the specified authority.
-- A PLACEHOLDER inside a `PENTING` block means that part is temporary
+- A PLACEHOLDER inside a `VITAL` block means that part is temporary
   within a final context: replace the placeholder but respect the
-  limits established by `PENTING`.
+  limits established by `VITAL`.
 - If a marker contradicts the actual code (e.g. `PLACEHOLDER` on logic
   that is already final, or a TODO for work already completed), the
   marker is stale (F2/F3). Verify reality first, then fix the marker;
@@ -337,7 +339,7 @@ file just to map its markers.
 | `HACK` | a temporary workaround that runs | C3: `PLACEHOLDER:` + accompanying TODO |
 | `NOTE` | explanatory note | E2 if it explains meaning; G1 if it explains the reason for a decision |
 | `XXX` | unclear | clarify its intent, then map it; do not carry it forward |
-| `WARNING` | warning | G2 `PENTING:` if final and critical; otherwise E2/G1 |
+| `WARNING` | warning | G2 `VITAL:` if final and critical; otherwise E2/G1 |
 
 ## Cross-Language Equivalents
 
@@ -365,7 +367,7 @@ from collections.abc import Callable
 # TODO(dev): add unit tests for all functions below
 # (D2: standalone TODO marker, not attached to a placeholder)
 
-# PENTING: limit on resend attempts for one event.
+# VITAL: limit on resend attempts for one event.
 # Raising it prolongs the retry storm when the receiver is down;
 # do not change it without approval from the service owner.
 # (G2: emphasis comment on an important constant — Context Anchor)
@@ -386,7 +388,7 @@ def hitung_jeda_retry(percobaan: int, faktor_acak: float) -> float:
         JEDA_MAKS_DETIK caps the base at 60 seconds before jitter. With a
         multiplier in the stated range, the result can reach at most 90 seconds.
     """
-    # PENTING (insiden 2026-11):
+    # VITAL (insiden 2026-11):
     # The JEDA_MAKS_DETIK cap is applied before jitter, not after it.
     # Applying the cap after jitter once caused thousands of senders to
     # wake up in the same second and bring down a receiver that had just recovered.
@@ -533,14 +535,14 @@ JEDA_MAKS_DETIK = 60.0
 #   when in fact it is final and raising it risks a retry storm.
 
 # CORRECT (G2: emphasis comment — final, critical, do not change arbitrarily):
-# PENTING: base delay cap of 60 seconds before jitter; do not raise it without
+# VITAL: base delay cap of 60 seconds before jitter; do not raise it without
 # approval from the service owner.
 JEDA_MAKS_DETIK = 60.0
 
-# INCORRECT (F2: PENTING used on logic that is still temporary):
-# PENTING: deduplication uses a set in process memory
+# INCORRECT (F2: VITAL used on logic that is still temporary):
+# VITAL: deduplication uses a set in process memory
 return kunci_idempotensi in _kunci_terkirim
-# ↑ Reading "PENTING" makes people think this deduplication is already final,
+# ↑ Reading "VITAL" makes people think this deduplication is already final,
 #   when in fact it disappears upon restart and is invisible to other processes.
 
 # CORRECT (C3: comment logic placeholder — the logic below is temporary):
@@ -583,7 +585,7 @@ Other anti-patterns not illustrated above:
 
 - **F4** — deleting a Context Anchor during refactoring because "the
   comment is too long", or changing the retry flow without updating its G3.
-- **F6** — assigning `PENTING:` to ordinary things (variable names,
+- **F6** — assigning `VITAL:` to ordinary things (variable names,
   log formats) until readers ignore the marker.
 - **F8** — copying the same rationale to multiple locations until one
   copy becomes stale. A local contract may be repeated; the full rationale
@@ -607,7 +609,7 @@ Other anti-patterns not illustrated above:
 | E1 contract | docstrings of `kirim_webhook` and `hitung_jeda_retry` |
 | E2 inline explanatory | rationale for using a monotonic clock for the deadline |
 | G1 intent/rationale | idempotency key remains stable across attempts |
-| G2 emphasis `PENTING:` | `MAKS_PERCOBAAN` and the cap before jitter |
+| G2 emphasis `VITAL:` | `MAKS_PERCOBAAN` and the cap before jitter |
 | G3 overview | three-step flow at the beginning of `kirim_webhook` |
 
 ## Checklist Before Finishing a Code Edit
@@ -621,14 +623,14 @@ Other anti-patterns not illustrated above:
       implemented.
 - [ ] Context Anchors in the edited code remain intact, or have been
       updated in the same change with a clear rationale.
-- [ ] Code marked `PENTING:` has not been changed without approval from
+- [ ] Code marked `VITAL:` has not been changed without approval from
       the authority specified in its comment.
 - [ ] Docstrings/contracts (E1) and function-level overviews (G3) still
       match the behavior of the code after editing.
 - [ ] No new marker falls outside the canonical syntax (`FIXME`, `HACK`,
       `Placeholder:`, `TODO` without an owner).
 - [ ] Perform a quick audit of touched files: search for `TODO\(`,
-      `PLACEHOLDER:`, and `PENTING`, and ensure each remains correct.
+      `PLACEHOLDER:`, and `VITAL`, and ensure each remains correct.
 - [ ] Required contracts by location are written: public APIs, boundary
       functions, modules/classes, internal invariants, failures, and non-obvious
       tests; small helpers do not have docstrings merely for formality.

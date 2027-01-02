@@ -70,11 +70,11 @@
 
 ## Write and protect comments
 
-- Treat `PENTING:` as final and critical code that must not change without the approval named in the comment.
+- Treat `VITAL:` as final and critical code that must not change without the approval named in the comment.
 
-- Reserve `PENTING:` for critical formulas, important constants, and decisions that came from an incident, and include the reason, the source or authority, the consequence of changing it, and who may approve a change.
+- Reserve `VITAL:` for critical formulas, important constants, and decisions that came from an incident, and include the reason, the source or authority, the consequence of changing it, and who may approve a change.
 
-- Use `PENTING (insiden YYYY-MM):` only for a decision that came from an incident.
+- Use `VITAL (insiden YYYY-MM):` only for a decision that came from an incident.
 
 - Treat Context Anchors as a contract that binds people and AI, covering intent and rationale comments, emphasis comments, and the function level logic overview at the start of a function.
 
@@ -106,13 +106,13 @@
 
 - Write an inline explanatory comment only for meaning that the code does not show, and delete comments that merely repeat the code.
 
-- Avoid inflating `PENTING:` onto ordinary details, because a marker used everywhere stops working.
+- Avoid inflating `VITAL:` onto ordinary details, because a marker used everywhere stops working.
 
 ## Resolve conflicts and legacy markers
 
-- Let `PENTING:` win over a TODO or `PLACEHOLDER:` that asks for a change, and ask for the named approval before changing protected code.
+- Let `VITAL:` win over a TODO or `PLACEHOLDER:` that asks for a change, and ask for the named approval before changing protected code.
 
-- Replace a placeholder inside a `PENTING:` block only within the limits that the `PENTING:` comment sets.
+- Replace a placeholder inside a `VITAL:` block only within the limits that the `VITAL:` comment sets.
 
 - Verify the code and fix the marker when a marker contradicts reality, instead of following a stale marker.
 
@@ -120,7 +120,7 @@
 
 - Map a legacy `FIXME` to a bug fixing `TODO(owner):`, a legacy `HACK` to C3 with `PLACEHOLDER:` and a companion TODO, and a legacy `NOTE` to an explanatory or intent comment according to its content.
 
-- Clarify a legacy `XXX` before mapping it, and map a legacy `WARNING` to `PENTING:` only when the code is final and critical.
+- Clarify a legacy `XXX` before mapping it, and map a legacy `WARNING` to `VITAL:` only when the code is final and critical.
 
 - Map legacy markers only in code already being touched, instead of rewriting a whole file for marker cleanup alone.
 
@@ -130,7 +130,7 @@
 
 ## Verify before finishing
 
-- Search each touched file for `TODO\(`, `PLACEHOLDER:`, and `PENTING`, then confirm that every marker found is still accurate.
+- Search each touched file for `TODO\(`, `PLACEHOLDER:`, and `VITAL`, then confirm that every marker found is still accurate.
 
 - Confirm that every new placeholder has a companion TODO and that no new placeholder reaches production without an explicit decision. Check every `PLACEHOLDER:` (C2 or C3) and any newly deferred C1 implementation for its `TODO(owner):`. Recognize an existing C1 by its code signal even without a comment.
 
