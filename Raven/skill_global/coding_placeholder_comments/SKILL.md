@@ -6,7 +6,7 @@
 
 - Let an explicit instruction from the user or a rule in the project being edited override this skill for that task.
 
-- Read the full taxonomy in [Taksonomi Placeholder, TODO Marker, dan Komentar](references/taksonomi-placeholder-todo-komentar.md) before the first coding task in a conversation and whenever a classification is ambiguous.
+- Read the full taxonomy in [Taxonomy of Placeholders, TODO Markers, and Comments](references/taksonomi-placeholder-todo-komentar.md) before the first coding task in a conversation and whenever a classification is ambiguous.
 
 - Treat code as final unless its author states that it is not final yet.
 

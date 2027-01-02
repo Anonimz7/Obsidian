@@ -1,71 +1,71 @@
-# Taksonomi Placeholder, TODO Marker, dan Komentar
+# Taxonomy of Placeholders, TODO Markers, and Comments
 
-Dokumen ini adalah patokan klasifikasi placeholder, TODO marker, dan
-komentar dalam kode. Versi 2, diterapkan secara global sejak 2027-01-01
-sebagai skill koding `coding_placeholder_comments` untuk semua pekerjaan
-koding, kecuali bila pengguna atau aturan proyek yang sedang dikerjakan
-menentukan lain. Versi 2 mengganti contoh pajak dengan contoh teknis
-webhook, dan menambahkan kewajiban komentar per lokasi, preservasi
-proposisi, direktif tool, anti-pattern residu sesi, serta siklus hidup
-deprecated, komentar turunan, dan supersesi Context Anchor.
+This document defines the classification standard for placeholders, TODO markers,
+and comments in code. Version 2 has been applied globally since 2027-01-01
+as the `coding_placeholder_comments` coding skill for all coding work, unless
+the user or the rules of the project being worked on specify otherwise.
+Version 2 replaces the tax example with a technical webhook example and
+adds comment requirements by location, proposition preservation, tool
+directives, session-residue anti-patterns, and lifecycle rules for deprecation,
+derived comments, and Context Anchor supersession.
 
-## Prinsip Inti
+## Core Principles
 
-Dua penanda utama dokumen ini berlawanan arah dan tidak boleh tertukar:
+The two main markers in this document point in opposite directions and must not be confused:
 
-- **`PLACEHOLDER:`** — kode di bawahnya **sementara** dan memang dibuat
-  untuk diganti. Membacanya berarti: "ini belum final, jangan dipercaya
-  sebagai perilaku sebenarnya."
-- **`PENTING:`** — kode di bawahnya **final dan krusial**. Membacanya
-  berarti: "berhenti, pahami konteksnya, dan jangan diubah tanpa
-  persetujuan yang disebut di komentarnya."
+- **`PLACEHOLDER:`** — the code below it is **temporary** and is intended
+  to be replaced. Reading it means: "this is not final; do not trust it
+  as the actual behavior."
+- **`PENTING:`** — the code below it is **final and critical**. Reading it
+  means: "stop, understand its context, and do not change it without the
+  approval specified in the comment."
 
-**TODO marker bersifat ortogonal**: ia menandai pekerjaan yang belum
-dilakukan, dan bisa menempel pada placeholder maupun berdiri sendiri di
-kode yang sudah berfungsi. TODO bukan kategori placeholder.
+**A TODO marker is orthogonal**: it identifies work that has not been done
+and can be attached to a placeholder or stand alone in working code.
+TODO is not a placeholder category.
 
-**Context Anchor adalah kontrak konteks**: komentar yang mengikat manusia
-dan AI. Isinya tidak boleh diubah, dihapus, atau ditambah tanpa memahami
-konteks yang dijelaskannya.
+**A Context Anchor is a context contract**: a comment that binds humans
+and AI. Its contents must not be changed, removed, or added to without
+understanding the context it describes.
 
 ## Diagram
 
 ```mermaid
 flowchart TD
-    A["Placeholder &amp; komentar dalam kode"]
+    A["Placeholders &amp; comments in code"]
 
     A --> B["Skeleton code"]
-    B --> C["Placeholder<br/>(payung)"]
-    B --> D["TODO marker<br/>(ortogonal)"]
+    B --> C["Placeholder<br/>(umbrella term)"]
+    B --> D["TODO marker<br/>(orthogonal)"]
 
-    C --> C1["Stub / code placeholder<br/>(sinyal di kode)"]
-    C --> C2["Comment placeholder<br/>(sinyal hanya di komentar:<br/>bagian belum diisi)<br/>penanda: PLACEHOLDER"]
-    C --> C3["Comment logic placeholder<br/>(logika berjalan, tapi sementara)<br/>penanda: PLACEHOLDER"]
+    C --> C1["Stub / code placeholder<br/>(signal in code)"]
+    C --> C2["Comment placeholder<br/>(signal only in comment:<br/>part not filled in)<br/>marker: PLACEHOLDER"]
+    C --> C3["Comment logic placeholder<br/>(logic runs, but is temporary)<br/>marker: PLACEHOLDER"]
 
-    D --> D1["menempel pada placeholder"]
-    D --> D2["berdiri sendiri"]
-    D1 -. menempel pada .-> C
+    D --> D1["attached to a placeholder"]
+    D --> D2["standalone"]
+    D1 -. attached to .-> C
 
-    A --> E["Komentar dokumentasi/penjelas<br/>(bukan placeholder)"]
+    A --> E["Documentation/explanatory comments<br/>(not placeholders)"]
     E --> E1["Docstring / contract comment"]
-    E --> E2["Inline explanatory comment<br/>(menjelaskan makna)"]
-    E --> E3["Direktif tool<br/>(suppression + alasan)"]
+    E --> E2["Inline explanatory comment<br/>(explains meaning)"]
+    E --> E3["Tool directive<br/>(suppression + rationale)"]
 
-    A --> G["Context Anchor<br/>(kontrak konteks, bukan placeholder)"]
-    G --> G1["Intent / rationale comment<br/>(kenapa kode ditulis begitu)"]
-    G --> G2["Emphasis comment<br/>(rumus / nilai krusial)<br/>penanda: PENTING"]
-    G --> G3["Logic overview<br/>(alur keseluruhan modul/kelas/fungsi)"]
+    A --> G["Context Anchor<br/>(context contract, not a placeholder)"]
+    G --> G1["Intent / rationale comment<br/>(why the code is written that way)"]
+    G --> G2["Emphasis comment<br/>(critical formula / value)<br/>marker: PENTING"]
+    G --> G3["Logic overview<br/>(overall flow of a module/class/function)"]
 
     A --> F["Anti-pattern"]
     F --> F1["Redundant comment"]
-    F --> F2["Salah penanda"]
-    F --> F3["Komentar basi<br/>(tidak sesuai kode lagi)"]
-    F --> F4["Context Anchor dihapus /<br/>tidak diperbarui saat refactor"]
-    F --> F5["Placeholder tanpa TODO<br/>atau lolos ke production"]
-    F --> F6["Inflasi PENTING"]
-    F --> F7["TODO tanpa pemilik /<br/>kondisi selesai"]
-    F --> F8["Duplikasi rationale<br/>(banyak rumah, basi sebelah)"]
-    F --> F9["Residu sesi<br/>(narasi perubahan, hedge)"]
+    F --> F2["Incorrect marker"]
+    F --> F3["Stale comment<br/>(no longer matches the code)"]
+    F --> F4["Context Anchor deleted /<br/>not updated during refactoring"]
+    F --> F5["Placeholder without TODO<br/>or allowed into production"]
+    F --> F6["PENTING inflation"]
+    F --> F7["TODO without an owner /<br/>completion condition"]
+    F --> F8["Duplicated rationale<br/>(multiple homes, one becomes stale)"]
+    F --> F9["Session residue<br/>(change narration, hedging)"]
 
     classDef placeholder fill:#e7f1ff,stroke:#3b82f6,color:#000
     classDef context fill:#e8f5e9,stroke:#2e7d32,color:#000
@@ -76,287 +76,292 @@ flowchart TD
     class F,F1,F2,F3,F4,F5,F6,F7,F8,F9 anti
 ```
 
-> **Legenda warna:**
-> - 🔵 **Biru** — Placeholder (istilah payung + turunannya)
-> - 🟢 **Hijau** — Context Anchor (kontrak konteks)
-> - 🔴 **Merah** — Anti-pattern
-> - ⚪ **Tanpa warna** — struktur umum
+> **Color legend:**
+> - 🔵 **Blue** — Placeholder (umbrella term + subcategories)
+> - 🟢 **Green** — Context Anchor (context contract)
+> - 🔴 **Red** — Anti-pattern
+> - ⚪ **No color** — general structure
 
-Aturan pemakaian (kapan wajib, siapa boleh mengubah, bagaimana siklus
-hidupnya) tidak digambar sebagai node taksonomi; aturan itu ada di
-bagian-bagian setelah diagram ini.
+Usage rules (when a marker is required, who may change it, and its
+lifecycle) are not drawn as taxonomy nodes; those rules are in the
+sections following this diagram.
 
-## Definisi dan Aturan Keputusan
+## Definitions and Decision Rules
 
-| Kategori | Penanda | Ciri pengenal | Status kode | Tindakan |
+| Category | Marker | Identifying characteristics | Code status | Action |
 |---|---|---|---|---|
-| C1 Stub / code placeholder | sinyal di kode (mis. `raise NotImplementedError`) | signature sudah ada, logika belum ada, dan kode **gagal secara eksplisit** saat dipanggil | belum jadi | boleh diimplementasikan; jangan dipanggil dari jalur production |
-| C2 Comment placeholder | `PLACEHOLDER:` | sinyal belum jadi hanya di komentar; badan kode kosong (`pass`, blok kosong) | belum diisi | boleh diisi; berbahaya bila terjangkau production karena gagal diam-diam |
-| C3 Comment logic placeholder | `PLACEHOLDER:` | kode **berjalan dan menghasilkan output yang tampak valid**, tapi logikanya sementara | sementara | boleh diganti logika sebenarnya; jangan diperlakukan sebagai perilaku final |
-| D1 TODO menempel | `TODO(owner):` | TODO berada tepat di atas placeholder | pekerjaan mengganti placeholder belum dilakukan | kerjakan sesuai kondisi selesai yang disebut |
-| D2 TODO berdiri sendiri | `TODO(owner):` | TODO di kode yang sudah berfungsi, tanpa placeholder di bawahnya | berfungsi, ada pekerjaan lanjutan | kerjakan tanpa menganggap kode di bawahnya placeholder |
-| E1 Docstring / contract comment | format dokumentasi bahasa | menjelaskan kontrak: masukan, keluaran, efek samping, pengecualian | mengikuti kode | perbarui setiap kontrak berubah |
-| E2 Inline explanatory comment | tanpa penanda khusus | menjelaskan **makna** yang tidak terlihat dari kode | mengikuti kode | boleh disunting demi kejelasan; hapus bila maknanya sudah jelas dari kode |
-| E3 Direktif tool | sintaks toolnya, mis. `v8 ignore`, `eslint-disable`, `type: ignore`, `noqa` | menekan pemeriksaan tool pada cakupan tertentu dan wajib membawa alasan | mengikuti kode yang ditekan | cakupan sesempit mungkin; alasan yang salah diperbaiki, bukan dihapus diam-diam |
-| G1 Intent / rationale comment | tanpa penanda khusus | menjelaskan **alasan keputusan**: kenapa cara ini, kenapa bukan cara lain, trade-off-nya | final | jangan dihapus/diubah maknanya tanpa memahami alasannya |
-| G2 Emphasis comment | `PENTING:` | rumus, konstanta, atau keputusan krusial; menyebut alasan dan otoritas persetujuan | final, krusial | berhenti; jangan ubah tanpa persetujuan yang disebut |
-| G3 Logic overview | tanpa penanda khusus, di awal modul/kelas/fungsi | ringkasan alur, tanggung jawab, dan siklus hidup keseluruhan; di fungsi biasanya bernomor | mengikuti alur yang dirangkum | perbarui setiap alur, tanggung jawab, atau siklus hidupnya berubah |
+| C1 Stub / code placeholder | signal in code (e.g. `raise NotImplementedError`) | the signature exists, the logic is missing, and the code **fails explicitly** when called | unfinished | may be implemented; do not call from a production path |
+| C2 Comment placeholder | `PLACEHOLDER:` | the unfinished status is signaled only in a comment; the code body is empty (`pass`, empty block) | not filled in | may be filled in; dangerous if reachable in production because it fails silently |
+| C3 Comment logic placeholder | `PLACEHOLDER:` | the code **runs and produces apparently valid output**, but its logic is temporary | temporary | may be replaced with the actual logic; do not treat it as final behavior |
+| D1 Attached TODO | `TODO(owner):` | the TODO sits directly above a placeholder | the work of replacing the placeholder remains undone | complete it according to the stated completion condition |
+| D2 Standalone TODO | `TODO(owner):` | a TODO in working code, with no placeholder below it | working, with follow-up work | complete the work without treating the code below as a placeholder |
+| E1 Docstring / contract comment | language-specific documentation format | explains the contract: inputs, outputs, side effects, exceptions | follows the code | update whenever the contract changes |
+| E2 Inline explanatory comment | no special marker | explains **meaning** not apparent from the code | follows the code | may be edited for clarity; delete it when the meaning is clear from the code |
+| E3 Tool directive | the tool's syntax, e.g. `v8 ignore`, `eslint-disable`, `type: ignore`, `noqa` | suppresses a tool check within a specific scope and must include a rationale | follows the suppressed code | use the narrowest possible scope; correct an invalid rationale instead of silently removing it |
+| G1 Intent / rationale comment | no special marker | explains **the reason for a decision**: why this approach, why not another approach, its trade-offs | final | do not delete or change its meaning without understanding the rationale |
+| G2 Emphasis comment | `PENTING:` | a critical formula, constant, or decision; specifies the rationale and approval authority | final, critical | stop; do not change it without the stated approval |
+| G3 Logic overview | no special marker, at the start of a module/class/function | summary of the overall flow, responsibilities, and lifecycle; usually numbered within functions | follows the flow it summarizes | update whenever the flow, responsibilities, or lifecycle change |
 
-### Uji batas antar-kategori
+### Boundary tests between categories
 
-- **C1 vs C2** — apakah kode gagal secara eksplisit saat dipanggil?
-  Ya: C1. Tidak, badan kode kosong dan sinyalnya hanya komentar: C2.
-- **C2 vs C3** — apakah kode menghasilkan output yang tampak valid?
-  Tidak ada output/logika: C2. Ada output tapi logikanya sementara: C3.
-  C3 adalah yang paling berbahaya karena terlihat berfungsi.
-- **E2 vs G1** — apakah komentar menjelaskan *makna* (E2) atau *alasan
-  keputusan* (G1)? "kena = bagian PKP di bracket ini" adalah makna.
-  "dihitung per bracket, bukan tarif tertinggi ke seluruh PKP" adalah
-  alasan.
-- **G1/G3 vs komentar biasa** — G1 dan G3 tidak memakai penanda khusus.
-  G3 dikenali dari posisinya (awal modul, kelas, atau fungsi, merangkum
-  alur dan tanggung jawab keseluruhan). G1 dikenali dari isinya (alasan, trade-off,
-  alternatif yang ditolak, riwayat keputusan). **Bila ragu apakah sebuah
-  komentar adalah Context Anchor, perlakukan sebagai Context Anchor.**
-- **Placeholder vs bukan** — apakah penulisnya menyatakan kode ini belum
-  final? Tanpa pernyataan itu, kode dianggap final, dan kekurangan yang
-  ditemukan dicatat sebagai TODO (D2) atau bug, bukan placeholder.
+- **C1 vs C2** — does the code fail explicitly when called?
+  Yes: C1. No, the body is empty and the only signal is a comment: C2.
+- **C2 vs C3** — does the code produce apparently valid output?
+  No output or logic: C2. Output exists but the logic is temporary: C3.
+  C3 is the most dangerous because it appears to work.
+- **E2 vs G1** — does the comment explain *meaning* (E2) or *the reason
+  for a decision* (G1)? "kena = the portion of taxable income (PKP) in this bracket" explains
+  meaning. "Calculated per bracket, rather than applying the highest
+  rate to all taxable income (PKP)" explains
+  a rationale.
+- **G1/G3 vs ordinary comments** — G1 and G3 do not use special markers.
+  G3 is identified by its position (at the beginning of a module, class,
+  or function, summarizing its overall flow and responsibilities).
+  G1 is identified by its content (rationale, trade-offs, rejected alternatives,
+  decision history). **When in doubt whether a comment is a Context Anchor,
+  treat it as a Context Anchor.**
+- **Placeholder vs non-placeholder** — has the author stated that this
+  code is not final? Without that statement, the code is considered final,
+  and any deficiencies found are recorded as a TODO (D2) or bug, not a
+  placeholder.
 
-## Kewajiban Komentar per Lokasi
+## Comment Requirements by Location
 
-Taksonomi di atas mengklasifikasikan komentar yang ada. Bagian ini mengatur
-kapan komentar wajib dibuat, supaya kelengkapan kontrak tidak bergantung
-pada selera penulisnya. Kewajiban ini selektif menurut konsumen dan risiko,
-bukan kewajiban mendokumentasikan setiap field.
+The taxonomy above classifies existing comments. This section defines
+when comments must be written so that the completeness of contracts does
+not depend on the author's taste. These requirements are selective,
+based on consumers and risk, rather than requiring documentation of
+every field.
 
-| Lokasi | Wajib ditulis | Jangan ditulis |
+| Location | Required | Do not write |
 |---|---|---|
-| API publik dan fungsi batas | kontrak pemanggil: masukan, keluaran, efek samping, ownership, timing, pembatalan, dan kegagalan yang bisa ditindaklanjuti pemanggil | pengulangan tanda tangan fungsi dalam kalimat |
-| Modul dan kelas | peran, tanggung jawab, dependensi, siklus hidup, dan pilihan arsitektur yang tidak obvious; tautkan rationale penuh ke rumahnya | katalog isi modul yang bisa dibaca dari daftar simbolnya |
-| Komentar internal | invariant, urutan yang rawan race, batas keamanan, ownership, dan perilaku gagal yang mengejutkan | narasi alur kontrol dan pengulangan kode |
-| Kegagalan dan pemulihan | pemilik penanganan, containment, efek yang sudah ter-commit atau belum, dan tanggung jawab cleanup | klaim aman di-retry atau aman dilanjutkan tanpa jaminan yang menegakkannya |
-| Tes | alasan fixture, assertion, akomodasi platform, timeout, isolasi, atau kontrol negatif yang tidak obvious | walkthrough langkah tes dan inventaris kasus |
-| Contoh dan konfigurasi | batas akses, urutan muat yang tidak obvious, sikap keamanan, dan penyalahgunaan yang mungkin terjadi | narasi entri yang sudah ditunjukkan konfigurasi itu sendiri |
-| Helper kecil internal | hanya bila makna atau alasannya tidak terlihat dari nama dan badannya | docstring formal demi formalitas |
+| Public APIs and boundary functions | caller contract: inputs, outputs, side effects, ownership, timing, cancellation, and failures the caller can act on | the function signature repeated in prose |
+| Modules and classes | role, responsibilities, dependencies, lifecycle, and non-obvious architecture choices; link to the full rationale at its single home | a catalog of module contents that can be read from its symbol list |
+| Internal comments | invariants, race-prone ordering, security boundaries, ownership, and surprising failure behavior | control-flow narration and repetition of the code |
+| Failure and recovery | handling owner, containment, committed or uncommitted effects, and cleanup responsibility | claims of safe retry or safe continuation without guarantees that enforce them |
+| Tests | non-obvious reasons for fixtures, assertions, platform accommodations, timeouts, isolation, or negative controls | a walkthrough of test steps and an inventory of cases |
+| Examples and configuration | access limits, non-obvious loading order, security stance, and potential misuse | narration of entries already shown by the configuration itself |
+| Small internal helpers | only when the meaning or rationale is not apparent from the name and body | formal docstrings for the sake of formality |
 
-Angka kinerja atau batas terukur di komentar wajib menyebut apa yang
-diukur, pada versi dan perangkat apa, dan di mana catatannya. Angka tanpa
-konteks pengukuran adalah klaim tanpa bukti.
+Performance figures or measured bounds in comments must specify what was
+measured, on which version and hardware, and where the record is stored.
+A figure without measurement context is an unsupported claim.
 
-## Preservasi Proposisi, Satu Rumah Rationale, dan Klaim Publik
+## Proposition Preservation, a Single Home for Rationale, and Public Claims
 
-- Saat menyunting, memangkas, atau memindahkan komentar, pertahankan setiap
-  proposisi yang relevan: aktor dan tindakan, kondisi dan timing,
-  modalitas seperti wajib, boleh, dan tidak pernah, jaminan negatif dan
-  pengecualiannya, serta ownership, efek samping, mode gagal, dan
-  konsekuensinya. Jumlah kata yang lebih kecil bukan perbaikan bila ada
-  klausa faktual yang hilang.
-- Kontrak lokal yang esensial boleh diulang di titik pakai. Rationale
-  penuhnya punya satu rumah, dan tempat lain menautkannya. Menyalin
-  rationale yang sama ke banyak tempat adalah anti-pattern F8 karena
-  salinannya akan basi sebelah.
-- Komentar adalah konten yang ikut terbit bersama kode. Jangan menulis
-  secret, data pribadi, host atau jalur internal, dan informasi non-publik
-  lain di komentar. Contoh dan fixture memakai identitas sintetis yang
-  jelas, misalnya domain `example.com`.
-- Kata klaim absolut seperti hanya, tidak pernah, selalu, semua, anonim,
-  privat, dan aman adalah klaim substantif. Pertahankan hanya bila kode
-  menegakkannya dan tes menutupnya; selain itu tulis cakupan yang benar
-  benar ditegakkan. Klaim yang bergantung pada layanan atau kebijakan di
-  luar repo wajib menyebut sumber terbitnya.
-- Satu istilah untuk satu konsep. Pertahankan nama mekanisme yang bisa
-  dicari dan penekanan modal atau negatif yang bermakna; normalkan hanya
-  penekanan dekoratif.
+- When editing, shortening, or moving a comment, preserve every relevant
+  proposition: actor and action, condition and timing, modality such as
+  must, may, and never, negative guarantees and their exceptions, as well
+  as ownership, side effects, failure modes, and consequences. Fewer
+  words are not an improvement if a factual clause is lost.
+- An essential local contract may be repeated at its point of use.
+  Its full rationale has one home, and other locations link to it. Copying
+  the same rationale in multiple places is anti-pattern F8 because one
+  copy will become stale.
+- Comments are content that is published together with the code. Do not
+  write secrets, personal data, internal hosts or paths, or other
+  non-public information in comments. Examples and fixtures use clearly
+  synthetic identifiers, such as the domain `example.com`.
+- Absolute claim words such as only, never, always, all, anonymous,
+  private, and secure are substantive claims. Keep them only when the
+  code enforces the claim and tests cover it; otherwise state the scope
+  that is actually enforced. Claims that depend on services or policies
+  outside the repository must identify their published source.
+- Use one term for one concept. Preserve searchable mechanism names
+  and meaningful modal or negative emphasis; normalize only decorative
+  emphasis.
 
-## Sintaks Penanda Kanonis
+## Canonical Marker Syntax
 
-Penanda ditulis huruf kapital persis seperti di bawah ini, di awal
-komentar, supaya bisa dicari dengan grep:
+Markers are written in uppercase exactly as shown below, at the beginning
+of a comment, so they can be searched using grep:
 
 ```text
-TODO(owner): <pekerjaan konkret> — <kondisi selesai / pemicu>
-PLACEHOLDER: <yang masih sementara> — <pengganti yang benar>
-PENTING: <yang final dan krusial> — <alasan; siapa yang menyetujui perubahan>
-PENTING (insiden YYYY-MM): <keputusan dari insiden> — <akibat bila diubah>
+TODO(owner): <concrete work> — <completion condition / trigger>
+PLACEHOLDER: <what is still temporary> — <correct replacement>
+PENTING: <what is final and critical> — <rationale; who approves changes>
+PENTING (insiden YYYY-MM): <decision made after an incident> — <consequence of changing it>
 ```
 
-Aturan sintaks:
+Syntax rules:
 
-- `TODO` selalu memakai pemilik dalam kurung: `TODO(dev):`, bukan `TODO:`.
-  Pemilik adalah peran atau nama yang bertanggung jawab, bukan sekadar
-  penulisnya.
-- Varian `PENTING (insiden YYYY-MM):` adalah satu-satunya varian `PENTING`
-  yang sah, untuk keputusan yang lahir dari insiden.
-- Bentuk lain tidak sah sebagai penanda baru: `Placeholder:`, `Stub:`,
-  `Penting:`, `TODO` tanpa pemilik. Stub (C1) tidak butuh penanda
-  komentar karena sinyalnya ada di kode; komentar pendampingnya memakai
-  `TODO(owner):` bila perlu.
-- Pola pencarian audit: `TODO\(`, `PLACEHOLDER:`, `PENTING`.
+- `TODO` always has an owner in parentheses: `TODO(dev):`, not `TODO:`.
+  The owner is the responsible role or person, not merely the author.
+- The variant `PENTING (insiden YYYY-MM):` is the only valid `PENTING`
+  variant, for decisions resulting from an incident.
+- Other forms are not valid as new markers: `Placeholder:`, `Stub:`,
+  `Penting:`, or `TODO` without an owner. A stub (C1) does not require a
+  comment marker because its signal is in the code; its accompanying
+  comment uses `TODO(owner):` when needed.
+- Audit search patterns: `TODO\(`, `PLACEHOLDER:`, `PENTING`.
 
-### Cakupan penanda
+### Marker scope
 
-- Penanda di atas blok kode berlaku untuk blok tepat di bawahnya, sampai
-  baris kosong, penurunan indentasi, atau akhir blok — mana yang lebih
-  dulu mengakhiri blok itu.
-- Penanda inline di akhir baris hanya berlaku untuk baris itu.
-- G3 berlaku untuk seluruh fungsi tempat ia berada.
-- TODO di paling atas file berlaku untuk file/modul itu, dan harus
-  menyebut sasarannya secara eksplisit.
-- Bila cakupan tidak jelas dari posisi, tulis sasarannya di teks penanda.
+- A marker above a code block applies to the block immediately below it,
+  until a blank line, a dedent, or the end of the block, whichever
+  ends the block first.
+- An inline marker at the end of a line applies only to that line.
+- G3 applies to the entire function in which it appears.
+- A TODO at the very top of a file applies to that file/module and must
+  name its target explicitly.
+- If scope is unclear from the marker's position, specify its target in
+  the marker text.
 
-## Siklus Hidup
+## Lifecycle
 
 ### TODO
 
-- Wajib menyebut pekerjaan konkret, pemilik, dan kondisi selesai atau
-  pemicunya (mis. "setelah kredensial tersedia", "setelah modul
-  dirapikan"). TODO tanpa ketiganya adalah anti-pattern F7.
-- Dihapus saat pekerjaannya selesai. TODO yang sudah selesai tapi masih
-  tertinggal adalah komentar basi (F3).
+- Must specify concrete work, an owner, and a completion condition or
+  trigger (e.g. "after credentials become available", "after the module
+  has been cleaned up"). A TODO missing any of the three is anti-pattern F7.
+- Remove it when the work is completed. A completed TODO that remains
+  is a stale comment (F3).
 
-### PLACEHOLDER (C2 dan C3)
+### PLACEHOLDER (C2 and C3)
 
-- **Wajib berpasangan dengan TODO** yang menyebut pemilik dan kondisi
-  selesai. PLACEHOLDER tanpa TODO pendamping adalah anti-pattern F5 —
-  ia akan terlupakan dan dianggap final.
-- Wajib menyebut pengganti yang benar, bukan hanya "sementara".
-- Bila fungsi placeholder bisa dipanggil pemanggil lain, docstring/
-  kontraknya (E1) juga harus menyatakan status sementaranya, karena
-  pemanggil tidak membaca komentar di badan fungsi.
-- Placeholder tidak boleh lolos ke jalur production tanpa keputusan
-  eksplisit yang tercatat. C2 (`pass`) yang terjangkau production harus
-  dinaikkan menjadi C1 (gagal eksplisit) atau diimplementasikan.
-- Saat logika sebenarnya masuk: hapus penanda `PLACEHOLDER` dan TODO
-  pendampingnya dalam perubahan yang sama.
+- **Must be paired with a TODO** that specifies an owner and completion
+  condition. A PLACEHOLDER without an accompanying TODO is anti-pattern
+  F5: it will be forgotten and treated as final.
+- Must identify the correct replacement, not just say "temporary".
+- If a placeholder function can be called by other callers, its
+  docstring/contract (E1) must also state its temporary status, because
+  callers do not read comments in the function body.
+- A placeholder must not enter a production path without an explicit,
+  recorded decision. A C2 (`pass`) reachable in production must be
+  promoted to C1 (explicit failure) or implemented.
+- When the actual logic is added, remove the `PLACEHOLDER` marker and
+  its accompanying TODO in the same change.
 
 ### Stub (C1)
 
-- Lebih disukai daripada C2 untuk kode yang bisa terjangkau pemanggil,
-  karena gagal secara eksplisit, bukan diam-diam.
-- `pass`/badan kosong hanya sah sebagai C2 selama fungsi belum dipanggil
-  dari mana pun (skeleton). Bila badan kosong adalah perilaku final yang
-  memang disengaja (no-op), itu bukan placeholder: dokumentasikan sebagai
-  kontrak di E1.
+- Preferred over C2 for code that can be reached by callers, because
+  it fails explicitly rather than silently.
+- `pass` or an empty body is valid as C2 only as long as the function
+  is not called from anywhere (skeleton). If an empty body is
+  intentionally the final behavior (a no-op), it is not a placeholder:
+  document it as a contract in E1.
 
-### PENTING (G2) dan Context Anchor (G1, G3)
+### PENTING (G2) and Context Anchor (G1, G3)
 
-- Wajib pada: rumus krusial, konstanta penting, dan keputusan yang pernah
-  jadi insiden.
-- `PENTING` wajib menyebut alasan, sumber atau otoritasnya (peraturan,
-  tim pemilik, insiden), konsekuensi bila diubah, dan siapa yang berhak
-  menyetujui perubahan.
-- Context Anchor mengikat manusia dan AI: jangan ubah, hapus, atau tambah
-  tanpa memahami konteksnya. Mengubah kode yang dilindungi Context Anchor
-  mewajibkan memperbarui anchor-nya dalam perubahan yang sama, atau
-  menyatakan kenapa anchor itu tetap berlaku.
-- `PENTING` hanya untuk yang benar-benar krusial. Memakainya untuk hal
-  biasa adalah inflasi penanda (F6): bila semuanya penting, tidak ada
-  yang penting, dan penanda berhenti bekerja.
-- Context Anchor hanya dihapus bila konteksnya memang tidak berlaku lagi,
-  dan penghapusannya disetujui otoritas yang disebut di anchor itu.
+- Required for critical formulas, important constants, and decisions
+  that originated from incidents.
+- `PENTING` must specify the rationale, its source or authority
+  (regulation, owning team, incident), consequences of changing it, and
+  who has authority to approve changes.
+- A Context Anchor binds humans and AI: do not change, delete, or add
+  to it without understanding its context. Changing code protected by
+  a Context Anchor requires updating the anchor in the same change,
+  or stating why the anchor still applies.
+- `PENTING` is only for genuinely critical matters. Using it for
+  ordinary things is marker inflation (F6): if everything is important,
+  nothing is important, and the marker stops working.
+- A Context Anchor is removed only when its context genuinely no
+  longer applies and its removal is approved by the authority specified
+  in the anchor.
 
-### Direktif tool dan catch kosong
+### Tool directives and empty catches
 
-- Direktif tool (E3) wajib membawa alasan yang menyebut invariant atau
-  kontrak yang membenarkannya, dengan cakupan sesempit mungkin, idealnya
-  satu baris atau satu ekspresi. Alasan yang tidak lagi benar diperbaiki
-  atau direktifnya dicabut; jangan menghapus alasannya saja.
-- `catch` atau `except` kosong yang membuang kegagalan hanya sah bila
-  setiap kegagalan yang dibuang meninggalkan state pemiliknya valid dan
-  tidak ada pemanggil yang bisa menindaklanjutinya. Blok `try` hanya
-  memuat satu statement, nama binding menyebut kegagalan yang diharapkan,
-  dan komentar di dalam blok `catch` menjelaskan kenapa membuangnya aman.
-  Komentar seperti `// ignore` atau `// expected` hanya mengulang blok
-  kosongnya dan tidak memenuhi aturan ini.
-- Bila hanya sebagian kegagalan yang aman dibuang, tangkap secara eksplisit,
-  uji jenisnya, dan lempar ulang sisanya.
+- A tool directive (E3) must include a rationale identifying the
+  invariant or contract that justifies it, with the narrowest possible
+  scope, ideally one line or expression. Correct a rationale that is no
+  longer true or remove the directive; do not remove the rationale alone.
+- An empty `catch` or `except` that discards failures is valid only
+  when every discarded failure leaves the owner's state valid and no
+  caller can act on it. The `try` block contains only one statement,
+  the binding name identifies the expected failure, and a comment inside
+  the `catch` block explains why discarding it is safe. Comments such
+  as `// ignore` or `// expected` merely repeat the empty block and
+  do not satisfy this rule.
+- If only some failures can be safely discarded, catch explicitly,
+  test the failure type, and rethrow the others.
 
-### Deprecated dan perubahan breaking
+### Deprecation and breaking changes
 
-- Penanda deprecated wajib menyebut penggantinya. Bila penghapusannya
-  direncanakan, sebut juga pemanggil yang tersisa dan kondisi
-  penghapusannya, dengan disiplin yang sama seperti TODO.
-- Perubahan yang bisa diamati konsumen luar, misalnya API, format
-  tersimpan, konfigurasi, atau nama error yang persisten, dicatat saat
-  perubahan itu dibuat, bukan ditunda ke persiapan rilis. Catatannya
-  menyebut perilaku lama, perilaku baru, siapa yang terdampak, langkah
-  migrasi, dan cara memastikan migrasi berhasil.
+- A deprecation marker must identify its replacement. If removal is
+  planned, also name the remaining callers and the removal condition,
+  with the same discipline as a TODO.
+- Changes observable by external consumers, such as APIs, stored formats,
+  configuration, or persistent error names, are recorded when the
+  change is made rather than deferred until release preparation.
+  The record identifies old behavior, new behavior, affected parties,
+  migration steps, and how to verify that the migration succeeded.
 
-### Komentar turunan dan generated
+### Derived and generated comments
 
-- Komentar, katalog, snapshot, dan dokumentasi hasil generate adalah
-  turunan. Sunting sumber pemiliknya, lalu regenerate turunannya dalam
-  perubahan yang sama. Jangan menyunting hasil generate dengan tangan.
-- Bila generator mengekstrak ringkasan dari prose pemiliknya, kalimat yang
-  diekstrak harus lengkap berdiri sendiri di permukaan hasil generate.
+- Generated comments, catalogs, snapshots, and documentation are
+  derived artifacts. Edit their owning source, then regenerate the
+  derived artifacts in the same change. Do not manually edit generated
+  output.
+- If a generator extracts a summary from the owning prose, an extracted
+  sentence must stand on its own on the generated surface.
 
-### Supersesi Context Anchor
+### Context Anchor supersession
 
-- Context Anchor yang digantikan keputusan baru tidak dibiarkan menumpuk.
-  Klasifikasikan: tetap aktif bila rationale-nya masih mengikat keputusan
-  masa depan, diarsipkan bila sejarahnya masih layak disimpan tapi tidak
-  lagi memandu pekerjaan, atau dihapus bila hanya mencatat perubahan
-  mekanis dan tidak mencegah kesalahan yang menggoda.
-- Alternatif yang ditolak hanya dipertahankan bila ia tetap merupakan
-  kesalahan yang menggoda dan anchor-nya menjelaskan kenapa ia kalah.
+- A Context Anchor superseded by a new decision is not left to accumulate.
+  Classify it as still active when its rationale continues to govern
+  future decisions, archived when its history is worth preserving but
+  no longer guides work, or deleted when it merely records a mechanical
+  change and does not prevent a tempting mistake.
+- A rejected alternative is retained only while it remains a tempting
+  mistake and the anchor explains why it was rejected.
 
-## Aturan Konflik
+## Conflict Rules
 
-- **`PENTING` menang atas TODO dan PLACEHOLDER.** TODO yang meminta
-  perubahan pada kode berpenanda `PENTING` tidak memberi izin untuk
-  mengubahnya; berhenti dan minta persetujuan otoritas yang disebut.
-- PLACEHOLDER di dalam blok `PENTING` berarti bagian itu sementara di
-  dalam konteks yang final: ganti placeholder-nya, tapi hormati batas
-  yang ditetapkan `PENTING`.
-- Bila penanda bertentangan dengan kenyataan kode (mis. `PLACEHOLDER`
-  pada logika yang sudah final, atau TODO untuk pekerjaan yang sudah
-  selesai), penanda itu basi (F2/F3). Verifikasi kenyataannya dulu,
-  lalu perbaiki penandanya — jangan mengikuti penanda yang salah.
+- **`PENTING` takes precedence over TODO and PLACEHOLDER.** A TODO that
+  asks for a change to code marked `PENTING` does not grant permission
+  to change it; stop and ask for approval from the specified authority.
+- A PLACEHOLDER inside a `PENTING` block means that part is temporary
+  within a final context: replace the placeholder but respect the
+  limits established by `PENTING`.
+- If a marker contradicts the actual code (e.g. `PLACEHOLDER` on logic
+  that is already final, or a TODO for work already completed), the
+  marker is stale (F2/F3). Verify reality first, then fix the marker;
+  do not follow an incorrect marker.
 
-## Penanda Lain (FIXME, HACK, NOTE, dan Sejenisnya)
+## Other Markers (FIXME, HACK, NOTE, and Similar)
 
-Penanda di luar taksonomi ini tidak dibuat baru. Saat menyentuh kode yang
-memuatnya, petakan ke taksonomi ini; jangan menulis ulang seluruh file
-hanya untuk pemetaan.
+Do not introduce new markers outside this taxonomy. When editing code
+that contains them, map them to this taxonomy; do not rewrite an entire
+file just to map its markers.
 
-| Penanda lama | Makna | Pemetaan |
+| Legacy marker | Meaning | Mapping |
 |---|---|---|
-| `FIXME` | bug yang diketahui pada kode yang seharusnya final | bukan placeholder; ubah menjadi `TODO(owner):` perbaikan bug |
-| `HACK` | workaround sementara yang berjalan | C3: `PLACEHOLDER:` + TODO pendamping |
-| `NOTE` | catatan penjelas | E2 bila menjelaskan makna; G1 bila menjelaskan alasan keputusan |
-| `XXX` | tidak jelas | klarifikasi maksudnya, lalu petakan; jangan diteruskan |
-| `WARNING` | peringatan | G2 `PENTING:` bila final dan krusial; selain itu E2/G1 |
+| `FIXME` | a known bug in code that should be final | not a placeholder; convert it to a bug-fixing `TODO(owner):` |
+| `HACK` | a temporary workaround that runs | C3: `PLACEHOLDER:` + accompanying TODO |
+| `NOTE` | explanatory note | E2 if it explains meaning; G1 if it explains the reason for a decision |
+| `XXX` | unclear | clarify its intent, then map it; do not carry it forward |
+| `WARNING` | warning | G2 `PENTING:` if final and critical; otherwise E2/G1 |
 
-## Padanan Lintas Bahasa
+## Cross-Language Equivalents
 
-Contoh di dokumen ini memakai Python, tapi taksonominya berlaku umum.
+The examples in this document use Python, but the taxonomy applies generally.
 
-| Konsep | Python | Kotlin | JavaScript / TypeScript |
+| Concept | Python | Kotlin | JavaScript / TypeScript |
 |---|---|---|---|
-| Stub (C1) | `raise NotImplementedError("...")` | `TODO("...")` — fungsi bawaan yang melempar `NotImplementedError`; ini stub di kode, bukan TODO marker di komentar | `throw new Error("... belum diimplementasikan")` |
-| Comment placeholder (C2) | `pass` + `PLACEHOLDER:` | badan kosong / `Unit` + `PLACEHOLDER:` | badan kosong + `PLACEHOLDER:` |
-| Kontrak (E1) | docstring | KDoc | JSDoc / TSDoc |
-| Penanda komentar | `# TODO(owner): ...` | `// TODO(owner): ...` | `// TODO(owner): ...` |
+| Stub (C1) | `raise NotImplementedError("...")` | `TODO("...")` — built-in function that throws `NotImplementedError`; this is a stub in code, not a TODO marker in a comment | `throw new Error("... not implemented")` |
+| Comment placeholder (C2) | `pass` + `PLACEHOLDER:` | empty body / `Unit` + `PLACEHOLDER:` | empty body + `PLACEHOLDER:` |
+| Contract (E1) | docstring | KDoc | JSDoc / TSDoc |
+| Comment marker | `# TODO(owner): ...` | `// TODO(owner): ...` | `// TODO(owner): ...` |
 
-## Contoh Penggunaan
+## Usage Examples
 
-> **Catatan:** teks dalam kurung seperti `(C1: ...)` hanyalah anotasi untuk
-> mencocokkan kode dengan diagram. **Jangan ditulis di kode sungguhan.**
-> Semua angka di contoh ini adalah nilai contoh teknis, bukan ketetapan
-> layanan mana pun.
+> **Note:** text in parentheses such as `(C1: ...)` is only an annotation
+> to match the code with the diagram. **Do not write it in actual code.**
+> All numbers in this example are technical example values, not the
+> rules of any service.
 
 ```python
 import time
 from collections.abc import Callable
 
-# TODO(dev): ganti nama modul ini jadi webhook_retry.py setelah dirapikan
-# TODO(dev): tambahkan unit test untuk semua fungsi di bawah
-# (D2: TODO marker berdiri sendiri, tidak menempel pada placeholder)
+# TODO(dev): rename this module to webhook_retry.py after it has been cleaned up
+# TODO(dev): add unit tests for all functions below
+# (D2: standalone TODO marker, not attached to a placeholder)
 
-# PENTING: batas percobaan kirim ulang untuk satu event.
-# Menaikkannya memperpanjang retry storm saat penerima sedang tumbang;
-# jangan diubah tanpa persetujuan pemilik layanan.
-# (G2: emphasis comment pada konstanta penting — Context Anchor)
+# PENTING: limit on resend attempts for one event.
+# Raising it prolongs the retry storm when the receiver is down;
+# do not change it without approval from the service owner.
+# (G2: emphasis comment on an important constant — Context Anchor)
 MAKS_PERCOBAAN = 5
 
 JEDA_DASAR_DETIK = 1.0
@@ -365,18 +370,18 @@ JEDA_MAKS_DETIK = 60.0
 
 def hitung_jeda_retry(percobaan: int, faktor_acak: float) -> float:
     """
-    Hitung jeda sebelum percobaan kirim berikutnya.
+    Calculate the delay before the next send attempt.
 
-    :param percobaan: nomor percobaan yang baru gagal, mulai dari 0
-    :param faktor_acak: pengali jitter dari pemanggil, antara 0.5 dan 1.5
-    :return: jeda dalam detik, tidak pernah melebihi JEDA_MAKS_DETIK
+    :param percobaan: number of the attempt that just failed, starting at 0
+    :param faktor_acak: jitter multiplier supplied by the caller, between 0.5 and 1.5
+    :return: delay in seconds, never exceeding JEDA_MAKS_DETIK
     """
     # PENTING (insiden 2026-11):
-    # Cap JEDA_MAKS_DETIK diterapkan sebelum jitter, bukan sesudahnya.
-    # Cap sesudah jitter pernah membuat ribuan pengirim bangun pada detik
-    # yang sama dan menumbangkan penerima yang baru pulih.
-    # Jangan diubah tanpa persetujuan pemilik layanan.
-    # (G2: emphasis comment pada keputusan yang pernah jadi insiden —
+    # The JEDA_MAKS_DETIK cap is applied before jitter, not after it.
+    # Applying the cap after jitter once caused thousands of senders to
+    # wake up in the same second and bring down a receiver that had just recovered.
+    # Do not change this without approval from the service owner.
+    # (G2: emphasis comment on a decision resulting from an incident —
     #  Context Anchor)
     jeda_eksponensial = min(
         JEDA_MAKS_DETIK,
@@ -393,43 +398,43 @@ def kirim_webhook(
     tidur: Callable[[float], None] = time.sleep,
 ) -> bool:
     """
-    Kirim satu event webhook dengan retry untuk kegagalan sementara.
+    Send one webhook event with retries for temporary failures.
 
-    Kontrak:
-    - Status 2xx berarti terkirim dan fungsi mengembalikan True.
-    - Status 4xx selain 429 adalah kegagalan permanen: tidak di-retry.
-    - Status 429, 5xx, dan pengecualian dari pengirim di-retry sampai
-      MAKS_PERCOBAAN, lalu fungsi mengembalikan False.
-    - Fungsi ini tidak menyimpan event; penyimpanan adalah tugas pemanggil.
+    Contract:
+    - A 2xx status means delivery succeeded and the function returns True.
+    - A 4xx status other than 429 is a permanent failure: do not retry.
+    - A 429 status, 5xx status, or exception from the sender is retried up to
+      MAKS_PERCOBAAN, then the function returns False.
+    - This function does not store events; storage is the caller's responsibility.
 
-    :param url: alamat penerima webhook
-    :param payload: badan event yang sudah diserialkan pemanggil
-    :param kunci_idempotensi: kunci stabil milik event ini
-    :param pengirim: fungsi kirim satu kali, mengembalikan status HTTP
-    :param tidur: fungsi menunggu antar-percobaan, dapat diganti saat tes
-    :return: True bila penerima mengakui event, False bila menyerah
+    :param url: address of the webhook receiver
+    :param payload: event body already serialized by the caller
+    :param kunci_idempotensi: stable key belonging to this event
+    :param pengirim: one-shot sending function, returning an HTTP status
+    :param tidur: function that waits between attempts, replaceable during tests
+    :return: True if the receiver acknowledges the event, False if the function gives up
     """
-    # Fungsi ini mengirim webhook dengan alur:
-    # 1. Coba kirim dengan kunci idempotensi milik event
-    # 2. Berhenti pada sukses atau kegagalan permanen
-    # 3. Tunggu sesuai jeda retry, lalu coba lagi sampai batas percobaan
+    # This function sends a webhook using the following flow:
+    # 1. Attempt delivery using the event's idempotency key
+    # 2. Stop on success or permanent failure
+    # 3. Wait for the retry delay, then try again up to the attempt limit
     # (G3: function-level logic overview — Context Anchor)
 
-    # TODO(dev): validasi url tujuan (skema dan host) — belum ditangani
-    # (D2: TODO marker berdiri sendiri — fungsi ini sudah berfungsi,
-    #  jadi bukan placeholder)
+    # TODO(dev): validate the destination URL (scheme and host) — not handled yet
+    # (D2: standalone TODO marker — this function already works,
+    #  so it is not a placeholder)
 
     batas_waktu = time.monotonic() + 300
-    # batas_waktu memakai jam monotonik, bukan jam dinding, supaya
-    # perubahan jam sistem tidak memperpanjang atau memotong retry.
-    # (E2: inline explanatory comment — menjelaskan makna pilihan jam,
-    #  bukan mengulang kode)
+    # batas_waktu uses a monotonic clock, not a wall clock, so system
+    # clock changes do not lengthen or shorten the retry window.
+    # (E2: inline explanatory comment — explains the meaning of the clock choice,
+    #  rather than repeating the code)
 
     for percobaan in range(MAKS_PERCOBAAN):
         try:
-            # Kunci idempotensi yang sama dipakai di semua percobaan,
-            # bukan dibuat ulang per percobaan, supaya penerima dapat
-            # mengenali kiriman ulang dan tidak memproses event dua kali.
+            # The same idempotency key is used for every attempt,
+            # rather than being regenerated for each attempt, so the receiver
+            # can recognize resends and not process the event twice.
             # (G1: intent/rationale comment — Context Anchor)
             status = pengirim(url, payload, kunci_idempotensi)
         except OSError:
@@ -454,176 +459,176 @@ _kunci_terkirim: set[str] = set()
 
 def sudah_pernah_dikirim(kunci_idempotensi: str) -> bool:
     """
-    Periksa apakah event dengan kunci ini sudah pernah terkirim.
+    Check whether an event with this key has already been sent.
 
-    PLACEHOLDER: pemeriksaan ini sementara hanya melihat memori proses
-    ini; jangan dipakai sebagai jaminan tidak dobel kirim antar-proses.
+    PLACEHOLDER: for now, this check only looks at the current process's memory;
+    do not use it as a guarantee against duplicate delivery across processes.
 
-    :param kunci_idempotensi: kunci stabil milik event
-    :return: True bila kunci tercatat di proses ini
+    :param kunci_idempotensi: stable key belonging to the event
+    :return: True if the key is recorded in this process
     """
-    # TODO(dev): ganti set memori dengan penyimpanan bersama setelah
-    # penyimpanan event tersedia
-    # (D1: TODO marker menempel pada placeholder di bawah)
+    # TODO(dev): replace the in-memory set with shared storage after
+    # event storage becomes available
+    # (D1: TODO marker attached to the placeholder below)
     #
-    # PLACEHOLDER: dedupe sementara di memori proses —
-    # pengganti yang benar adalah penyimpanan bersama antar-proses,
-    # karena restart atau proses lain tidak melihat set ini.
-    # (C3: comment logic placeholder — kode berjalan dan menghasilkan
-    #  jawaban yang tampak valid, tapi logikanya sementara)
+    # PLACEHOLDER: temporary deduplication in process memory —
+    # the correct replacement is shared storage across processes,
+    # because a restart or another process cannot see this set.
+    # (C3: comment logic placeholder — code runs and produces
+    #  an apparently valid answer, but the logic is temporary)
     return kunci_idempotensi in _kunci_terkirim
 
 
 def ekspor_metrik(nama: str, nilai: float) -> None:
-    # TODO(dev): hubungkan ke pengumpul metrik setelah endpoint-nya tersedia
-    # (D1: TODO marker menempel pada placeholder di bawah)
+    # TODO(dev): connect to the metrics collector after its endpoint becomes available
+    # (D1: TODO marker attached to the placeholder below)
     #
-    # PLACEHOLDER: ekspor metrik belum diimplementasikan —
-    # nanti fungsi ini harus mengirim nama dan nilai ke pengumpul metrik.
-    # (C2: comment placeholder — sinyal belum jadi hanya di komentar;
-    #  hanya sah selama fungsi ini belum dipanggil dari jalur production)
+    # PLACEHOLDER: metric export is not yet implemented —
+    # this function must eventually send the name and value to the metrics collector.
+    # (C2: comment placeholder — unfinished status is signaled only in a comment;
+    #  valid only as long as this function is not called from a production path)
     pass
 
 
 def tandatangani_payload(payload: bytes, rahasia: bytes) -> str:
-    # TODO(dev): implementasikan tanda tangan setelah skema provider final
-    # (D1: TODO marker menempel pada stub di bawah)
-    # (C1: stub / code placeholder — sinyal belum jadi ada di kode,
-    #  yaitu NotImplementedError)
-    raise NotImplementedError("tandatangani_payload belum diimplementasikan")
+    # TODO(dev): implement signing after the provider's scheme is final
+    # (D1: TODO marker attached to the stub below)
+    # (C1: stub / code placeholder — unfinished status is signaled in code,
+    #  namely NotImplementedError)
+    raise NotImplementedError("tandatangani_payload is not implemented")
 ```
 
-## Contoh yang Salah (Anti-pattern)
+## Incorrect Examples (Anti-patterns)
 
-> Blok ini hanya perbandingan berupa **potongan ilustrasi**, bukan kode yang
-> berjalan, dan **bukan bagian dari kode patokan di atas**.
+> This block is only a comparison using **illustrative snippets**,
+> not runnable code, and **not part of the reference code above**.
 
 ```python
-# --- F1: redundant comment (mengulang kode) ---
+# --- F1: redundant comment (repeats the code) ---
 
-# SALAH (F1):
-jeda = min(JEDA_MAKS_DETIK, JEDA_DASAR_DETIK * (2**percobaan))  # ambil nilai terkecil
+# INCORRECT (F1):
+jeda = min(JEDA_MAKS_DETIK, JEDA_DASAR_DETIK * (2**percobaan))  # take the smaller value
 
-# BENAR (E2: inline explanatory — menjelaskan makna yang tidak terlihat):
+# CORRECT (E2: inline explanatory — explains meaning not visible in the code):
 jeda = min(JEDA_MAKS_DETIK, JEDA_DASAR_DETIK * (2**percobaan))
-# jeda di sini belum termasuk jitter; cap harus mendahului jitter.
+# the delay here does not yet include jitter; the cap must precede jitter.
 
 
-# --- F2: salah penanda ---
+# --- F2: incorrect marker ---
 
-# SALAH (F2: PLACEHOLDER dipakai pada logika yang sudah final):
-# PLACEHOLDER: cap jeda maksimum 60 detik
+# INCORRECT (F2: PLACEHOLDER used on logic that is already final):
+# PLACEHOLDER: maximum delay cap of 60 seconds
 JEDA_MAKS_DETIK = 60.0
-# ↑ Membaca "PLACEHOLDER" membuat orang mengira batas ini masih sementara,
-#   padahal nilainya final dan menaikannya berisiko retry storm.
+# ↑ Reading "PLACEHOLDER" makes people think this limit is still temporary,
+#   when in fact it is final and raising it risks a retry storm.
 
-# BENAR (G2: emphasis comment — final, krusial, jangan asal ubah):
-# PENTING: cap jeda maksimum 60 detik; jangan dinaikkan tanpa
-# persetujuan pemilik layanan.
+# CORRECT (G2: emphasis comment — final, critical, do not change arbitrarily):
+# PENTING: maximum delay cap of 60 seconds; do not raise it without
+# approval from the service owner.
 JEDA_MAKS_DETIK = 60.0
 
-# SALAH (F2: PENTING dipakai pada logika yang masih sementara):
-# PENTING: dedupe memakai set di memori proses
+# INCORRECT (F2: PENTING used on logic that is still temporary):
+# PENTING: deduplication uses a set in process memory
 return kunci_idempotensi in _kunci_terkirim
-# ↑ Membaca "PENTING" membuat orang mengira dedupe ini sudah final,
-#   padahal ia hilang saat restart dan tidak terlihat proses lain.
+# ↑ Reading "PENTING" makes people think this deduplication is already final,
+#   when in fact it disappears upon restart and is invisible to other processes.
 
-# BENAR (C3: comment logic placeholder — logika di bawahnya sementara):
-# PLACEHOLDER: dedupe sementara di memori proses, penggantinya
-# penyimpanan bersama antar-proses.
+# CORRECT (C3: comment logic placeholder — the logic below is temporary):
+# PLACEHOLDER: temporary deduplication in process memory, to be replaced by
+# shared storage across processes.
 return kunci_idempotensi in _kunci_terkirim
 
 
-# --- F3: komentar basi ---
+# --- F3: stale comment ---
 
-# SALAH (F3: komentar tidak lagi sesuai kode setelah edit):
-# Kegagalan permanen tetap di-retry sampai batas percobaan
+# INCORRECT (F3: after editing, the comment no longer matches the code):
+# Permanent failures are retried up to the attempt limit
 if 400 <= status < 500 and status != 429:
     return False
-# ↑ Komentarnya menggambarkan perilaku lama; kode sekarang berhenti.
-#   Komentar basi lebih berbahaya daripada tidak ada komentar.
+# ↑ The comment describes the old behavior; the code now stops.
+#   A stale comment is more dangerous than no comment.
 
-# BENAR: perbarui komentar dalam perubahan yang sama dengan kodenya,
-# atau hapus komentarnya bila perilakunya sudah jelas dari kode.
+# CORRECT: update the comment in the same change as the code,
+# or remove it if the behavior is already clear from the code.
 
 
-# --- F5 + F7: placeholder tanpa TODO, TODO tanpa pemilik ---
+# --- F5 + F7: placeholder without TODO, TODO without an owner ---
 
-# SALAH (F5: PLACEHOLDER tanpa TODO pendamping — akan terlupakan):
-# PLACEHOLDER: dedupe sementara di memori proses
+# INCORRECT (F5: PLACEHOLDER without an accompanying TODO — it will be forgotten):
+# PLACEHOLDER: temporary deduplication in process memory
 return kunci_idempotensi in _kunci_terkirim
 
-# SALAH (F7: TODO tanpa pemilik dan kondisi selesai):
-# TODO: perbaiki ini nanti
+# INCORRECT (F7: TODO without an owner and completion condition):
+# TODO: fix this later
 
-# BENAR (D1 + C3, lengkap dengan pemilik dan kondisi selesai):
-# TODO(dev): ganti set memori dengan penyimpanan bersama setelah
-# penyimpanan event tersedia
-# PLACEHOLDER: dedupe sementara di memori proses, penggantinya
-# penyimpanan bersama antar-proses.
+# CORRECT (D1 + C3, complete with an owner and completion condition):
+# TODO(dev): replace the in-memory set with shared storage after
+# event storage becomes available
+# PLACEHOLDER: temporary deduplication in process memory, to be replaced by
+# shared storage across processes.
 return kunci_idempotensi in _kunci_terkirim
 ```
 
-Anti-pattern lain yang tidak dicontohkan di atas:
+Other anti-patterns not illustrated above:
 
-- **F4** — menghapus Context Anchor saat refactor karena "komentarnya
-  kepanjangan", atau mengubah alur retry tanpa memperbarui G3-nya.
-- **F6** — memberi `PENTING:` pada hal biasa (nama variabel, format log)
-  sampai penanda itu diabaikan pembaca.
-- **F8** — menyalin rationale yang sama ke banyak tempat sampai salah satu
-  salinannya basi. Kontrak lokal boleh diulang; rationale penuh satu rumah
-  dan ditautkan dari tempat lain.
-- **F9** — residu sesi: komentar yang menceritakan sesi penulisan, PR,
-  review, atau perubahan ("dulu", "sekarang sudah tidak", "keputusan 7"),
-  dan hedge tanpa penanda ("probably fine", "seharusnya cukup"). Tulis
-  ulang sebagai keadaan sekarang yang bisa diverifikasi pembaca di HEAD;
-  penundaan dipromosikan menjadi `TODO(owner):`. Rujukan yang bisa
-  dirujuk di HEAD, seperti issue dan `TODO(name):`, dipertahankan.
+- **F4** — deleting a Context Anchor during refactoring because "the
+  comment is too long", or changing the retry flow without updating its G3.
+- **F6** — assigning `PENTING:` to ordinary things (variable names,
+  log formats) until readers ignore the marker.
+- **F8** — copying the same rationale to multiple locations until one
+  copy becomes stale. A local contract may be repeated; the full rationale
+  has one home and is linked from elsewhere.
+- **F9** — session residue: comments narrating a writing session, PR,
+  review, or change ("previously", "now no longer", "decision 7"),
+  and unmarked hedging ("probably fine", "should be enough"). Rewrite
+  these as the present state that a reader at HEAD can verify;
+  elevate deferrals to `TODO(owner):`. Retain references that resolve
+  at HEAD, such as issues and `TODO(name):`.
 
-## Pemetaan Kategori
+## Category Mapping
 
-| Kategori | Wujud di contoh ini |
+| Category | Representation in this example |
 |---|---|
-| C1 stub | `tandatangani_payload` melempar `NotImplementedError` |
-| C2 comment placeholder | `ekspor_metrik` berbadan `pass` |
-| C3 logic placeholder | dedupe set memori di `sudah_pernah_dikirim` |
-| D1 TODO menempel | TODO di atas ketiga placeholder di atas |
-| D2 TODO berdiri sendiri | rename modul, unit test, validasi URL |
-| E1 kontrak | docstring `kirim_webhook` dan `hitung_jeda_retry` |
-| E2 inline explanatory | alasan jam monotonik untuk batas waktu |
-| G1 intent/rationale | kunci idempotensi stabil antar-percobaan |
-| G2 emphasis `PENTING:` | `MAKS_PERCOBAAN` dan cap sebelum jitter |
-| G3 overview | alur tiga langkah di awal `kirim_webhook` |
+| C1 stub | `tandatangani_payload` throws `NotImplementedError` |
+| C2 comment placeholder | `ekspor_metrik` has a `pass` body |
+| C3 logic placeholder | in-memory set deduplication in `sudah_pernah_dikirim` |
+| D1 attached TODO | TODOs above the three placeholders above |
+| D2 standalone TODO | rename module, unit tests, URL validation |
+| E1 contract | docstrings of `kirim_webhook` and `hitung_jeda_retry` |
+| E2 inline explanatory | rationale for using a monotonic clock for the deadline |
+| G1 intent/rationale | idempotency key remains stable across attempts |
+| G2 emphasis `PENTING:` | `MAKS_PERCOBAAN` and the cap before jitter |
+| G3 overview | three-step flow at the beginning of `kirim_webhook` |
 
-## Checklist Sebelum Selesai Mengedit Kode
+## Checklist Before Finishing a Code Edit
 
-- [ ] Setiap `PLACEHOLDER:` baru punya TODO pendamping berisi pemilik,
-      kondisi selesai, dan pengganti yang benar.
-- [ ] Setiap TODO baru punya pemilik dan pekerjaan konkret; TODO yang
-      pekerjaannya selesai sudah dihapus.
-- [ ] Tidak ada placeholder baru yang terjangkau jalur production tanpa
-      keputusan eksplisit; C2 yang terjangkau sudah dinaikkan ke C1 atau
-      diimplementasikan.
-- [ ] Context Anchor di kode yang disentuh tetap utuh, atau diperbarui
-      dalam perubahan yang sama dengan alasan yang jelas.
-- [ ] Kode berpenanda `PENTING:` tidak diubah tanpa persetujuan otoritas
-      yang disebut di komentarnya.
-- [ ] Docstring/kontrak (E1) dan function-level overview (G3) masih
-      sesuai perilaku kode setelah edit.
-- [ ] Tidak ada penanda baru di luar sintaks kanonis (`FIXME`, `HACK`,
-      `Placeholder:`, `TODO` tanpa pemilik).
-- [ ] Audit cepat pada file yang disentuh: cari `TODO\(`, `PLACEHOLDER:`,
-      dan `PENTING`, lalu pastikan masing-masing masih benar.
-- [ ] Kontrak wajib per lokasi sudah tertulis: API publik, fungsi batas,
-      modul/kelas, invariant internal, kegagalan, dan tes yang tidak
-      obvious; helper kecil tidak diberi docstring formalitas.
-- [ ] Pemangkasan komentar tidak menghilangkan proposisi: aktor, kondisi,
-      modalitas, jaminan negatif, pengecualian, ownership, dan konsekuensi
-      tetap utuh.
-- [ ] Setiap direktif tool dan catch kosong punya alasan yang benar dengan
-      cakupan sesempit mungkin.
-- [ ] Tidak ada residu sesi, hedge tanpa penanda, duplikasi rationale,
-      klaim absolut tanpa penegakan dan tes, atau informasi non-publik di
-      komentar dan contoh.
-- [ ] Deprecated menyebut pengganti dan kondisi penghapusan; komentar
-      turunan diregenerasi dari sumber pemiliknya, bukan disunting tangan.
+- [ ] Every new `PLACEHOLDER:` has an accompanying TODO containing an
+      owner, completion condition, and correct replacement.
+- [ ] Every new TODO has an owner and concrete work; TODOs whose work is
+      completed have been removed.
+- [ ] No new placeholder can be reached from a production path without
+      an explicit decision; any reachable C2 has been promoted to C1 or
+      implemented.
+- [ ] Context Anchors in the edited code remain intact, or have been
+      updated in the same change with a clear rationale.
+- [ ] Code marked `PENTING:` has not been changed without approval from
+      the authority specified in its comment.
+- [ ] Docstrings/contracts (E1) and function-level overviews (G3) still
+      match the behavior of the code after editing.
+- [ ] No new marker falls outside the canonical syntax (`FIXME`, `HACK`,
+      `Placeholder:`, `TODO` without an owner).
+- [ ] Perform a quick audit of touched files: search for `TODO\(`,
+      `PLACEHOLDER:`, and `PENTING`, and ensure each remains correct.
+- [ ] Required contracts by location are written: public APIs, boundary
+      functions, modules/classes, internal invariants, failures, and non-obvious
+      tests; small helpers do not have docstrings merely for formality.
+- [ ] Shortening comments has not lost propositions: actors, conditions,
+      modality, negative guarantees, exceptions, ownership, and
+      consequences remain intact.
+- [ ] Every tool directive and empty catch has a valid rationale with
+      the narrowest possible scope.
+- [ ] There is no session residue, unmarked hedging, duplicated rationale,
+      absolute claim without enforcement and tests, or non-public information
+      in comments and examples.
+- [ ] Deprecations identify replacements and removal conditions; derived
+      comments are regenerated from their owning sources, not manually edited.
