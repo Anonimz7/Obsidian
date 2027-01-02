@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Structure Engineering"
+  short_description: "Plan module boundaries and small, safe file moves"
+  default_prompt: "Use $project-structure-engineering to find the smallest structural change that removes this dependency cycle."

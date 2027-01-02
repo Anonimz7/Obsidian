@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cybersecurity Operations"
+  short_description: "Review infrastructure safeguards and incident recovery"
+  default_prompt: "Use $cybersecurity-operations to assess this sanitized deployment plan and propose safe rollback checks."

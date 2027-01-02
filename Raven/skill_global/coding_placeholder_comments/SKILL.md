@@ -6,7 +6,7 @@
 
 - Let an explicit instruction from the user or a rule in the project being edited override this skill for that task.
 
-- Read the full taxonomy in [Taksonomi Placeholder, TODO Marker, dan Komentar](~/workspace/custom-skills/coding_placeholder_comments/references/taksonomi-placeholder-todo-komentar.md) before the first coding task in a conversation and whenever a classification is ambiguous.
+- Read the full taxonomy in [Taksonomi Placeholder, TODO Marker, dan Komentar](references/taksonomi-placeholder-todo-komentar.md) before the first coding task in a conversation and whenever a classification is ambiguous.
 
 - Treat code as final unless its author states that it is not final yet.
 
@@ -14,9 +14,9 @@
 
 - Treat `PLACEHOLDER:` as temporary code that exists to be replaced and never as final behavior.
 
-- Classify a stub as C1 when the signature exists, the logic is missing, and calling it fails explicitly, such as `raise NotImplementedError` in Python, `TODO("...")` in Kotlin, or a thrown not implemented error in JavaScript or TypeScript.
+- Classify a stub as C1 when the signature exists, the logic is missing, and calling it fails explicitly, such as `raise NotImplementedError` in Python, `TODO("...")` in Kotlin, or a thrown not implemented error in JavaScript or TypeScript. The code itself signals C1. Kotlin's throwing call is distinct from a TODO comment.
 
-- Classify an empty body with only a comment signal as C2 and mark it with `PLACEHOLDER:`.
+- Classify an unfinished empty body with only a comment signal as C2 and mark it with `PLACEHOLDER:`. Keep C2 only in an uncalled skeleton. Implement it or promote it to C1 before use. Document an intentional final no-op as a caller contract.
 
 - Classify running logic that returns plausible output but is still temporary as C3 and mark it with `PLACEHOLDER:`.
 
@@ -132,7 +132,7 @@
 
 - Search each touched file for `TODO\(`, `PLACEHOLDER:`, and `PENTING`, then confirm that every marker found is still accurate.
 
-- Confirm that every new placeholder has a companion TODO and that no new placeholder reaches production without an explicit decision.
+- Confirm that every new placeholder has a companion TODO and that no new placeholder reaches production without an explicit decision. Check every `PLACEHOLDER:` (C2 or C3) and any newly deferred C1 implementation for its `TODO(owner):`. Recognize an existing C1 by its code signal even without a comment.
 
 - Confirm that protected code was not changed without its named approval and that Context Anchors still match the edited code.
 
@@ -142,8 +142,8 @@
 
 - Confirm that every tool directive and empty catch carries a true reason at the narrowest scope, and that deprecated surfaces and generated comments follow their lifecycle rules.
 
-## Available connectors
+## Available connectors in Muse
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- In Muse, when available, use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills. Skip this section in other runtimes.
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- If nothing here fits and the task needs a connector, look on the web for a maintained API or MCP server. With authorization, follow Muse's Custom Connectors and MCPs guidance if available, or build a custom connector.

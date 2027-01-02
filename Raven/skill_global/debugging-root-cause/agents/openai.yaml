@@ -1,0 +1,4 @@
+interface:
+  display_name: "Root Cause Debugging"
+  short_description: "Isolate a failure and verify the smallest effective fix"
+  default_prompt: "Use $debugging-root-cause to investigate this intermittent failure and test the likely explanations."

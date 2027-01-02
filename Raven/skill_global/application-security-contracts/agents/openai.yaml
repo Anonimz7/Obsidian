@@ -1,0 +1,4 @@
+interface:
+  display_name: "Application Security and API Contracts"
+  short_description: "Check application controls and API compatibility"
+  default_prompt: "Use $application-security-contracts to review this endpoint change for access control and client compatibility."

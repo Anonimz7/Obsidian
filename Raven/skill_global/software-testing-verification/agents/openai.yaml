@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Testing and Verification"
+  short_description: "Choose and run tests based on the risk of a change"
+  default_prompt: "Use $software-testing-verification to verify this change through the user workflow and report remaining risks."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend UI and UX"
+  short_description: "Design and verify responsive, accessible interfaces"
+  default_prompt: "Use $frontend-ui-ux to redesign this screen around its main task and verify it in the browser."
